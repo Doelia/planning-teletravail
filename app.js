@@ -12,17 +12,25 @@ app.use(express.static('public'));
 const USERNAMES = process.env.USERNAMES.split(',');
 const PORT = process.env.PORT || 3000;
 
+const STATUS_LABELS = ['Unknown', 'OnSite', 'Remote', 'Absent'];
+
 app.get('/api/current-week', (req, res) => {
     const monday = getLastMonday(new Date());
     const weekID = monday.getFullYear() + '_' + getWeek(monday);
 
+    const calendar = getCalendar(weekID);
+    const labelledCalendar = {};
+    Object.keys(calendar).forEach(name => {
+        labelledCalendar[name] = calendar[name].map((v, i) => ({
+            date: addDay(monday, Math.floor(i / 2)).toISOString().slice(0, 10),
+            period: i % 2 === 0 ? 'am' : 'pm',
+            status: STATUS_LABELS[v],
+        }));
+    });
+
     res.json({
         weekID: weekID,
-        days: [...Array(5)].map((_, i) => ({
-            date: addDay(monday, i).toISOString().slice(0, 10),
-            index: i,
-        })),
-        calendar: getCalendar(weekID),
+        calendar: labelledCalendar,
     });
 });
 

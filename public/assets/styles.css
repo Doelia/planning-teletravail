@@ -259,15 +259,17 @@ main.loading {
     font-weight: inherit;
 }
 
-.grid .day-start { padding-left: 8px; }
+.grid .day-start { padding-left: 4px; }
+.grid .day-end { padding-right: 4px; }
 
 .grid td.today, .grid th.today { background: var(--today); }
 
 .grid thead tr:first-child th.today { border-radius: var(--radius) var(--radius) 0 0; }
-.grid tfoot th.today, .grid tfoot td.today { border-radius: 0 0 var(--radius) var(--radius); }
+.grid tfoot .today.day-start { border-bottom-left-radius: var(--radius); }
+.grid tfoot .today.day-end { border-bottom-right-radius: var(--radius); }
 
 .day-head {
-    padding: 8px 2px 2px 8px !important;
+    padding: 8px 4px 2px 4px !important;
     text-align: center;
 }
 

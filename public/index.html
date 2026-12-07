@@ -62,13 +62,13 @@
                         </th>
                     </tr>
                     <tr class="half-head">
-                        <th v-for="k in 10" :key="k" :class="{ today: days[(k - 1) >> 1].isToday, 'day-start': k % 2 === 1 }">{{ k % 2 === 1 ? 'Matin' : 'Aprèm' }}</th>
+                        <th v-for="k in 10" :key="k" :class="{ today: days[(k - 1) >> 1].isToday, 'day-start': k % 2 === 1, 'day-end': k % 2 === 0 }">{{ k % 2 === 1 ? 'Matin' : 'Aprèm' }}</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr v-for="name in names" :key="name">
                         <th class="name" scope="row">{{ name }}</th>
-                        <td v-for="(v, k) in calendar[name]" :key="k" :class="{ today: days[k >> 1].isToday, 'day-start': k % 2 === 0 }">
+                        <td v-for="(v, k) in calendar[name]" :key="k" :class="{ today: days[k >> 1].isToday, 'day-start': k % 2 === 0, 'day-end': k % 2 === 1 }">
                             <button class="cell" :class="'s' + v"
                                     :aria-label="cellAria(name, k, v)"
                                     @click="onDesktopClick(name, k)"
@@ -79,7 +79,7 @@
                 <tfoot>
                     <tr>
                         <th class="name" scope="row">Au bureau</th>
-                        <td v-for="k in 10" :key="k" :class="{ today: days[(k - 1) >> 1].isToday, 'day-start': k % 2 === 1 }">
+                        <td v-for="k in 10" :key="k" :class="{ today: days[(k - 1) >> 1].isToday, 'day-start': k % 2 === 1, 'day-end': k % 2 === 0 }">
                             <span class="count" :class="{ zero: onsiteCount(k - 1) === 0 }">{{ onsiteCount(k - 1) }}</span>
                         </td>
                     </tr>

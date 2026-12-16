@@ -1,0 +1,19 @@
+services:
+  app:
+    image: doelia/planning-teletravail:main
+    environment:
+      VIRTUAL_HOST: planning-teletravail.doelia.fr
+      USERNAMES: Pikachu,Salameche,Bulbizare,Carapuce,Papilusion,Rattata,Mew
+    restart: always
+    volumes:
+      - var:/usr/src/app/var
+    
+networks:
+  default:
+    name: http_public
+    external: true
+
+volumes:
+  var:
+    name: planning_teletravail_var
+    external: true
